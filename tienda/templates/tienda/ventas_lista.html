@@ -1,0 +1,121 @@
+{% extends 'tienda/base.html' %} {% block title %}Reporte de Ventas del Día{% endblock%} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0 fw-normal">
+    <i class="fa-solid fa-chart-line"></i>
+    Reporte de Ventas del Día
+  </h1>
+  <a href="{% url 'ventas_crear' %}" class="btn btn-primary">
+    <i class="fa-solid fa-plus"></i>
+    Registrar venta
+  </a>
+</div>
+<p class="text-muted mb-4">{{ fecha_formateada }}</p>
+
+<!-- 3 cards: izquierda (verde), centro (info), derecha (warning) -->
+<div class="row g-3 mt-3">
+  <!-- Card izquierda - verde -->
+  <div class="col-12 col-md-4">
+    <div class="card text-white bg-success h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <div>
+          <h5 class="card-title mb-1">
+            <i class="fas fa-chart-line me-2" aria-hidden="true"></i> Total ventas de hoy
+          </h5>
+          <p class="card-text fs-4 fw-bold mb-0">
+            ${{ total_ventas|default:"0" }}
+          </p>
+        </div>
+        <small class="text-white-50">Actualizado: {{ fecha_formateada }}</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card central - info (azul) -->
+  <div class="col-12 col-md-4">
+    <div class="card text-white bg-info h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <div>
+          <h5 class="card-title mb-1">
+            Número de Ventas
+          </h5>
+          <div class="d-flex align-items-center justify-content-between">
+            <p class="card-text fs-1 fw-bold mb-0">
+              {{ num_ventas|default:"0" }}
+            </p>
+            <i class="fa-solid fa-cart-shopping fs-1 opacity-75"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card derecha - warning (amarillo) -->
+  <div class="col-12 col-md-4">
+    <div class="card bg-warning h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <div>
+          <h5 class="card-title mb-1">
+            Promedio de ventas
+          </h5>
+          <div class="d-flex align-items-center justify-content-between">
+            <p class="card-text fs-1 mb-0">
+              $<span class="fw-bold">{{ promedio_venta|floatformat:2|default:"0" }}</span>
+            </p>
+            <i class="fa-solid fa-calculator fs-1 opacity-75"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-5">
+  <h4 class="mb-4 border-bottom pb-2">
+    <i class="fa-solid fa-list"></i> Detalles de Ventas del Día
+  </h4>
+</div>
+
+<div class="table-responsive shadow-sm rounded">
+  <table class="table table-hover table-striped align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Hora</th>
+        <th scope="col" style="width: 20%;">Producto</th>
+        <th scope="col" style="width: 20%;">Cliente</th>
+        <th scope="col">Cantidad</th>
+        <th scope="col">Precio Unit.</th>
+        <th scope="col">Total</th>
+        <th scope="col">Vendedor</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for venta in ventas_hoy %}
+        <tr>
+          <td class="fw-bold text-secondary">{{venta.id}}</td>
+          <td class="fw-light">{{ venta.fecha_venta|date:"H:i" }}</td>
+          <td>
+            <i class="fas fa-box text-primary me-1"></i> {{venta.nombre_producto}}
+          </td>
+          <td>
+            <i class="fas fa-user text-info me-1"></i> {{venta.nombre_cliente}}
+          </td>
+          <td>
+            <span class="bg-secondary text-light px-2 py-1 rounded-pill">{{venta.cantidad}}</span>
+          </td>
+          <td class="fw-light">${{venta.precio_unitario}}</td>
+          <td class="text-success fw-semibold">${{venta.total_calculado}}</td>
+          <td>
+            <i class="fas fa-user-tie text-warning me-1"></i> {{venta.nombre_vendedor}}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="text-end px-5">
+    Total: <span class="text-success fw-bold">${{total_ventas}}</span>
+  </p>
+</div>
+
+{% endblock %}

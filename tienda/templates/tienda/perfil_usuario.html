@@ -1,0 +1,96 @@
+{% extends 'tienda/base.html' %} {% block title %}Mi perfil{% endblock%} {%block content %}
+
+<div class="container mt-5">
+  {% if perfil %}
+  <div class="card shadow-lg border-0">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0"><i class="bi bi-person-circle me-2"></i>Mi Perfil</h3>
+    </div>
+    <div class="card-body">
+      <div class="row g-4">
+        <!-- Información Personal -->
+        <div class="col-md-6">
+          <div class="card border-secondary h-100">
+            <div class="card-header bg-secondary text-white">
+              <i class="bi bi-person-fill me-2"></i>Información Personal
+            </div>
+            <div class="card-body">
+              <p class="mb-2">
+                <strong>Usuario:</strong> {{ perfil.user.username }}
+              </p>
+              <p class="mb-2">
+                <strong>Correo:</strong> {{ perfil.user.email }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contacto -->
+        <div class="col-md-6">
+          <div class="card border-info h-100">
+            <div class="card-header bg-info text-white">
+              <i class="bi bi-telephone-fill me-2"></i>Contacto
+            </div>
+            <div class="card-body">
+              <p class="mb-2">
+                <strong>Teléfono:</strong> {{ perfil.telefono|default:"No especificado" }}
+              </p>
+              <p class="mb-0">
+                <strong>Departamento:</strong> {{perfil.departamento|default:"No especificado" }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalles del Puesto -->
+        <div class="col-md-6">
+          <div class="card border-success h-100">
+            <div class="card-header bg-success text-white">
+              <i class="bi bi-briefcase-fill me-2"></i>Detalles del Puesto
+            </div>
+            <div class="card-body">
+              <p class="mb-2">
+                <strong>Rol:</strong> {{ perfil.get_rol_display }}
+              </p>
+              <p class="mb-0">
+                <strong>Fecha de contratación:</strong> {{perfil.fecha_contratacion|date:"d/m/Y" }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado -->
+        <div class="col-md-6">
+          <div class="card border-warning h-100">
+            <div class="card-header bg-warning text-dark">
+              <i class="bi bi-check-circle-fill me-2"></i>Estado
+            </div>
+            <div class="card-body">
+              <p class="mb-0">
+                <strong>Activo:</strong>
+                {% if perfil.activo %}
+                <span class="badge bg-success">Sí</span>
+                {% else %}
+                <span class="badge bg-danger">No</span>
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer text-end">
+      <a href="{% url 'editar_perfil' %}" class="btn btn-outline-primary">
+        <i class="bi bi-pencil me-1"></i> Editar Perfil
+      </a>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-warning text-center" role="alert">
+    No tienes un perfil asignado aún.
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

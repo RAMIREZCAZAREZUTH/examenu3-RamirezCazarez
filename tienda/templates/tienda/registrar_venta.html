@@ -1,0 +1,72 @@
+{% extends 'tienda/base.html' %} {% block title %}Registrar Venta{% endblock%} {% block content %}
+
+<div class="container mt-5">
+  <h2 class="mb-4">Registrar Venta</h2>
+
+  <!-- Mensajes -->
+  {% if messages %} {% for message in messages %}
+  <div
+    class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} alert-dismissible fade show"
+    role="alert"
+  >
+    {{ message }}
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="alert"
+      aria-label="Close"
+    ></button>
+  </div>
+  {% endfor %} {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <!-- Cliente -->
+    <div class="mb-3">
+      <label for="{{ form.cliente.id_for_label }}" class="form-label"
+        >{{ form.cliente.label }}</label
+      >
+      {{ form.cliente }} {% if form.cliente.errors %}
+      <div class="text-danger small">{{ form.cliente.errors }}</div>
+      {% endif %}
+    </div>
+
+    <!-- Producto -->
+    <div class="mb-3">
+      <label for="{{ form.producto.id_for_label }}" class="form-label"
+        >{{ form.producto.label }}</label
+      >
+      {{ form.producto }} {% if form.producto.errors %}
+      <div class="text-danger small">{{ form.producto.errors }}</div>
+      {% endif %}
+    </div>
+
+    <!-- Cantidad -->
+    <div class="mb-3">
+      <label for="{{ form.cantidad.id_for_label }}" class="form-label"
+        >{{ form.cantidad.label }}</label
+      >
+      {{ form.cantidad }} {% if form.cantidad.errors %}
+      <div class="text-danger small">{{ form.cantidad.errors }}</div>
+      {% endif %}
+    </div>
+
+    <!-- Vendedor (opcional, si no quieres mostrarlo se puede ocultar con CSS) -->
+    <div class="mb-3">
+      <label for="{{ form.vendedor.id_for_label }}" class="form-label"
+        >{{ form.vendedor.label }}</label
+      >
+      {{ form.vendedor }} {% if form.vendedor.errors %}
+      <div class="text-danger small">{{ form.vendedor.errors }}</div>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrar Venta</button>
+    <a href="{% url 'ventas_lista' %}"
+      >Cancelar</a
+    >
+  </form>
+</div>
+
+{% endblock %}
